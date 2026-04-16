@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | PharmaCare Pharmacy</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .page-header {
+            padding: 120px 0 60px;
+            background: var(--text-main);
+            color: white;
+            text-align: center;
+        }
+
+        .about-intro {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            background: #f0f4f8;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-img i {
+            font-size: 8rem;
+            color: var(--primary-light);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .mv-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            padding-bottom: 30px;
+        }
+
+        .team-img {
+            height: 250px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .team-img i {
+            font-size: 6rem;
+            color: white;
+        }
+
+        .team-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .team-info span {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Certifications */
+        .certs-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .cert-item {
+            text-align: center;
+            width: 150px;
+        }
+
+        .cert-item i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .about-intro {
+                flex-direction: column;
+            }
+
+            .about-img {
+                width: 100%;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Global Cart State -->
+    <input type="checkbox" id="cart-sidebar-toggle" style="display: none;">
+    <input type="checkbox" id="p1" class="cart-checkbox">
+    <input type="checkbox" id="p2" class="cart-checkbox">
+    <input type="checkbox" id="p3" class="cart-checkbox">
+    <input type="checkbox" id="p4" class="cart-checkbox">
+    <input type="checkbox" id="p5" class="cart-checkbox">
+    <input type="checkbox" id="p6" class="cart-checkbox">
+    <input type="checkbox" id="p7" class="cart-checkbox">
+    <input type="checkbox" id="p8" class="cart-checkbox">
+    <input type="checkbox" id="p9" class="cart-checkbox">
+    <input type="checkbox" id="p10" class="cart-checkbox">
+    <input type="checkbox" id="p11" class="cart-checkbox">
+    <input type="checkbox" id="p12" class="cart-checkbox">
+    <div class="cart-overlay-bg"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-medical"></i>
+                Pharma<span>Care</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="categories.html" class="nav-link">Categories</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="products.html" class="btn btn-primary">Shop Now</a>
+            </div>
+            <div class="nav-icons">
+                <label for="cart-sidebar-toggle" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge"></span>
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <label for="cart-sidebar-toggle" class="close-cart"><i class="fas fa-times"></i></label>
+        </div>
+        <div class="cart-items-list">
+            <div class="cart-empty-message">
+                <i class="fas fa-shopping-basket" style="font-size: 3rem; margin-bottom: 20px; color: #ddd;"></i>
+                <p>Your cart is empty.</p>
+                <a href="products.html" class="btn btn-outline" style="margin-top: 20px;">Shop Now</a>
+            </div>
+            <!-- Dummy item for visual consistency -->
+            <div class="cart-item item-p1">
+                <img src="assets/images/cat_tablets.png" class="cart-item-img">
+                <div>
+                    <h4>Amoxicillin</h4>
+                    <p>₹1,038</p>
+                </div>
+                <label for="p1" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <label for="payment-toggle" class="btn btn-primary btn-checkout" style="display: block; text-align: center; cursor: pointer;">Proceed to Pay</label>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <input type="checkbox" id="payment-toggle" hidden>
+    <div class="payment-modal-overlay">
+        <div class="payment-modal">
+            <div class="cart-header" style="border-bottom: 1px solid #eee; padding-bottom: 15px; padding-left: 0; padding-right: 0; padding-top: 0; display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="font-size: 1.5rem; color: var(--primary-color); margin: 0;">Payment Options</h2>
+                <label for="payment-toggle" class="close-cart" style="cursor: pointer; font-size: 1.5rem;"><i class="fas fa-times"></i></label>
+            </div>
+            <div class="payment-options" style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-qrcode" style="margin-right: 15px; width: 20px; text-align: center;"></i> UPI</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-credit-card" style="margin-right: 15px; width: 20px; text-align: center;"></i> Cards</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-university" style="margin-right: 15px; width: 20px; text-align: center;"></i> Net Banking</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-money-bill-wave" style="margin-right: 15px; width: 20px; text-align: center;"></i> Cash on Delivery</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>About PharmaCare</h1>
+            <p>Your Health, Our Commitment Since 2010.</p>
+        </div>
+    </div>
+
+    <!-- Intro Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="about-intro">
+                <div class="about-img">
+                    <img src="assets/images/storefront.png" alt="PharmaCare Store"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="about-text">
+                    <h2>Who We Are</h2>
+                    <p>PharmaCare started with a simple mission: to make healthcare accessible, affordable, and
+                        trustworthy for everyone. Over the past decade, we have grown from a small local pharmacy to a
+                        leading online healthcare platform.</p>
+                    <p style="margin-top: 15px;">We pride ourselves on our rigorous quality standards, ensuring that
+                        every medicine and product we deliver is 100% genuine and stored in optimal conditions.</p>
+                    <div style="margin-top: 30px;">
+                        <a href="contact.html" class="btn btn-primary">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission & Vision -->
+            <div class="mission-vision">
+                <div class="mv-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>To provide high-quality pharmaceutical care and healthcare products through innovative, reliable,
+                        and customer-centric services.</p>
+                </div>
+                <div class="mv-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Our Vision</h3>
+                    <p>To be the most trusted and preferred online pharmacy, setting benchmarks in quality, speed, and
+                        professional excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section-padding" style="background: white;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet Our Experts</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="team-card">
+                    <div class="team-img"><img src="assets/images/team_robert.png" alt="Dr. Robert Smith"
+                            style="width: 100%; height: 100%; object-fit: cover;"></div>
+                    <div class="team-info">
+                        <h3>Dr. Robert Smith</h3>
+                        <span>Senior Pharmacist</span>
+                        <p style="padding: 15px; font-size: 0.9rem;">15+ years of experience in clinical pharmacy and
+                            patient care.</p>
+                    </div>
+                </div>
+                <!-- Team Member 2 -->
+                <div class="team-card">
+                    <div class="team-img"><img src="assets/images/team_elena.png" alt="Elena Rodriguez"
+                            style="width: 100%; height: 100%; object-fit: cover;"></div>
+                    <div class="team-info">
+                        <h3>Elena Rodriguez</h3>
+                        <span>Operations Manager</span>
+                        <p style="padding: 15px; font-size: 0.9rem;">Expert in healthcare logistics and quality control
+                            management.</p>
+                    </div>
+                </div>
+                <!-- Team Member 3 -->
+                <div class="team-card">
+                    <div class="team-img"><img src="assets/images/team_james.png" alt="Dr. James Wilson"
+                            style="width: 100%; height: 100%; object-fit: cover;"></div>
+                    <div class="team-info">
+                        <h3>Dr. James Wilson</h3>
+                        <span>Lead Consultant</span>
+                        <p style="padding: 15px; font-size: 0.9rem;">Specialist in pharmacology with a focus on holistic
+                            healthcare.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Licenses & Certifications</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="certs-container">
+                <div class="cert-item">
+                    <i class="fas fa-certificate"></i>
+                    <p>ISO 9001:2015</p>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-file-contract"></i>
+                    <p>Drug Retail License</p>
+                </div>
+                <div class="cert-item">
+                    <img src="assets/images/gdpr_logo.png" alt="GDPR Compliant Logo" class="cert-logo">
+                    <p>GDPR Compliant</p>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-award"></i>
+                    <p>Best E-Pharma 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; margin-bottom: 20px;">
+                        <i class="fas fa-hand-holding-medical"></i>
+                        Pharma<span>Care</span>
+                    </a>
+                    <p style="opacity: 0.7; margin-top: 20px;">Your trusted health partner providing quality medicines
+                        and healthcare products at your doorstep.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="categories.html">Tablets</a></li>
+                        <li><a href="categories.html">Syrups</a></li>
+                        <li><a href="categories.html">Baby Care</a></li>
+                        <li><a href="categories.html">Personal Care</a></li>
+                        <li><a href="categories.html">Supplements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"
+                                style="margin-right: 10px; color: var(--primary-color);"></i> 123 Medical St, Health
+                            City</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary-color);"></i> +1 234
+                            567 890</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary-color);"></i>
+                            info@pharmacare.com</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px; color: var(--primary-color);"></i> Mon -
+                            Sat: 9:00 - 22:00</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary"
+                        style="margin-top: 15px; display: inline-block;">Contact Form</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PharmaCare Pharmacy. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

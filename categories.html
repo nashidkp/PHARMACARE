@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | PharmaCare Pharmacy</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .page-header {
+            padding: 120px 0 60px;
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+        }
+
+        .categories-grid-full {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .category-card-large {
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-fast);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .category-card-large:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-medium);
+            background: var(--primary-light);
+        }
+
+        .category-icon-box {
+            width: 100px;
+            height: 100px;
+            background: var(--bg-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            transition: var(--transition-fast);
+        }
+
+        .category-card-large:hover .category-icon-box {
+            background: white;
+            transform: rotateY(180deg);
+        }
+
+        .category-icon-box i {
+            font-size: 3rem;
+            color: var(--primary-color);
+        }
+
+        .category-card-large h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .category-card-large p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Global Cart State -->
+    <input type="checkbox" id="cart-sidebar-toggle" style="display: none;">
+    <input type="checkbox" id="p1" class="cart-checkbox">
+    <input type="checkbox" id="p2" class="cart-checkbox">
+    <input type="checkbox" id="p3" class="cart-checkbox">
+    <input type="checkbox" id="p4" class="cart-checkbox">
+    <input type="checkbox" id="p5" class="cart-checkbox">
+    <input type="checkbox" id="p6" class="cart-checkbox">
+    <input type="checkbox" id="p7" class="cart-checkbox">
+    <input type="checkbox" id="p8" class="cart-checkbox">
+    <input type="checkbox" id="p9" class="cart-checkbox">
+    <input type="checkbox" id="p10" class="cart-checkbox">
+    <input type="checkbox" id="p11" class="cart-checkbox">
+    <input type="checkbox" id="p12" class="cart-checkbox">
+    <div class="cart-overlay-bg"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-medical"></i>
+                Pharma<span>Care</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="categories.html" class="nav-link">Categories</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="products.html" class="btn btn-primary">Shop Now</a>
+            </div>
+            <div class="nav-icons">
+                <label for="cart-sidebar-toggle" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge"></span>
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <label for="cart-sidebar-toggle" class="close-cart"><i class="fas fa-times"></i></label>
+        </div>
+        <div class="cart-items-list">
+            <div class="cart-empty-message">
+                <i class="fas fa-shopping-basket" style="font-size: 3rem; margin-bottom: 20px; color: #ddd;"></i>
+                <p>Your cart is empty.</p>
+                <a href="products.html" class="btn btn-outline" style="margin-top: 20px;">Shop Now</a>
+            </div>
+            <!-- Standard Sidebar Items P1-P12 (Hidden by default) -->
+            <div class="cart-item item-p1"><img src="assets/images/cat_tablets.png" class="cart-item-img">
+                <div>
+                    <h4>Amoxicillin</h4>
+                    <p>₹1,038</p>
+                </div><label for="p1" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <div class="cart-item item-p2"><img src="assets/images/cat_tablets.png" class="cart-item-img">
+                <div>
+                    <h4>Paracetamol</h4>
+                    <p>₹415</p>
+                </div><label for="p2" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- ... more items can be added as needed for consistency ... -->
+        </div>
+        <div class="cart-footer">
+            <label for="payment-toggle" class="btn btn-primary btn-checkout" style="display: block; text-align: center; cursor: pointer;">Proceed to Pay</label>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <input type="checkbox" id="payment-toggle" hidden>
+    <div class="payment-modal-overlay">
+        <div class="payment-modal">
+            <div class="cart-header" style="border-bottom: 1px solid #eee; padding-bottom: 15px; padding-left: 0; padding-right: 0; padding-top: 0; display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="font-size: 1.5rem; color: var(--primary-color); margin: 0;">Payment Options</h2>
+                <label for="payment-toggle" class="close-cart" style="cursor: pointer; font-size: 1.5rem;"><i class="fas fa-times"></i></label>
+            </div>
+            <div class="payment-options" style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-qrcode" style="margin-right: 15px; width: 20px; text-align: center;"></i> UPI</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-credit-card" style="margin-right: 15px; width: 20px; text-align: center;"></i> Cards</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-university" style="margin-right: 15px; width: 20px; text-align: center;"></i> Net Banking</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-money-bill-wave" style="margin-right: 15px; width: 20px; text-align: center;"></i> Cash on Delivery</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Product Categories</h1>
+            <p>Explore our wide range of medical and healthcare categories.</p>
+        </div>
+    </div>
+
+    <!-- Categories Grid -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="categories-grid-full">
+                <!-- Tablets -->
+                <div class="category-card-large">
+                    <div class="category-icon-box"><img src="assets/images/cat_tablets.png" alt="Tablets"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+                    <h3>Tablets & Capsules</h3>
+                    <p>Wide range of prescription and over-the-counter medicines in tablet and capsule form.</p>
+                    <a href="products.html" class="btn btn-outline">Explore More</a>
+                </div>
+                <!-- Syrups -->
+                <div class="category-card-large">
+                    <div class="category-icon-box"><img src="assets/images/cat_syrups.png" alt="Syrups"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+                    <h3>Syrups & Liquids</h3>
+                    <p>Cough syrups, health tonics, and various liquid medications for all ages.</p>
+                    <a href="products.html" class="btn btn-outline">Explore More</a>
+                </div>
+                <!-- Baby Care -->
+                <div class="category-card-large">
+                    <div class="category-icon-box"><img src="assets/images/cat_baby_care.png" alt="Baby Care"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+                    <h3>Baby Care</h3>
+                    <p>Gentle care products, diapers, baby food, and healthcare essentials for infants.</p>
+                    <a href="products.html" class="btn btn-outline">Explore More</a>
+                </div>
+                <!-- Personal Care -->
+                <div class="category-card-large">
+                    <div class="category-icon-box"><img src="assets/images/cat_personal_care.png" alt="Personal Care"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+                    <h3>Personal Care</h3>
+                    <p>Skincare, hair care, and daily hygiene products for your grooming needs.</p>
+                    <a href="products.html" class="btn btn-outline">Explore More</a>
+                </div>
+                <!-- Medical Equipment -->
+                <div class="category-card-large">
+                    <div class="category-icon-box"><img src="assets/images/cat_medical_equipment.png"
+                            alt="Medical Equipment"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+                    <h3>Medical Equipment</h3>
+                    <p>B.P. monitors, thermometers, nebulizers, and other essential medical devices.</p>
+                    <a href="products.html" class="btn btn-outline">Explore More</a>
+                </div>
+                <!-- Health Supplements -->
+                <div class="category-card-large">
+                    <div class="category-icon-box"><img src="assets/images/cat_supplements.png" alt="Health Supplements"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+                    <h3>Health Supplements</h3>
+                    <p>Vitamins, minerals, protein powders, and immunity boosters for a healthy life.</p>
+                    <a href="products.html" class="btn btn-outline">Explore More</a>
+                </div>
+                <!-- First Aid -->
+                <div class="category-card-large">
+                    <div class="category-icon-box"><i class="fas fa-first-aid"></i></div>
+                    <h3>First Aid Kits</h3>
+                    <p>Bandages, antiseptics, and complete first aid kits for emergency readiness.</p>
+                    <a href="products.html" class="btn btn-outline">Explore More</a>
+                </div>
+                <!-- Dental Care -->
+                <div class="category-card-large">
+                    <div class="category-icon-box"><i class="fas fa-tooth"></i></div>
+                    <h3>Dental Care</h3>
+                    <p>Toothbrushes, toothpastes, mouthwashes, and specialized oral care products.</p>
+                    <a href="products.html" class="btn btn-outline">Explore More</a>
+                </div>
+                <!-- Ayurveda -->
+                <div class="category-card-large">
+                    <div class="category-icon-box"><i class="fas fa-mortar-pestle"></i></div>
+                    <h3>Ayurveda & Herbal</h3>
+                    <p>Natural remedies and herbal products for holistic wellness and treatment.</p>
+                    <a href="products.html" class="btn btn-outline">Explore More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; margin-bottom: 20px;">
+                        <i class="fas fa-hand-holding-medical"></i>
+                        Pharma<span>Care</span>
+                    </a>
+                    <p style="opacity: 0.7; margin-top: 20px;">Your trusted health partner providing quality medicines
+                        and healthcare products at your doorstep.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="categories.html">Tablets</a></li>
+                        <li><a href="categories.html">Syrups</a></li>
+                        <li><a href="categories.html">Baby Care</a></li>
+                        <li><a href="categories.html">Personal Care</a></li>
+                        <li><a href="categories.html">Supplements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"
+                                style="margin-right: 10px; color: var(--primary-color);"></i> 123 Medical St, Health
+                            City</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary-color);"></i> +1 234
+                            567 890</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary-color);"></i>
+                            info@pharmacare.com</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px; color: var(--primary-color);"></i> Mon -
+                            Sat: 9:00 - 22:00</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary"
+                        style="margin-top: 15px; display: inline-block;">Contact Form</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PharmaCare Pharmacy. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

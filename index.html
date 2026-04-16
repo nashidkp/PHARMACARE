@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaCare | Trusted Online Pharmacy</title>
+    <meta name="description"
+        content="Order medicines online from the most trusted pharmacy. Fast delivery and genuine medicines.">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* Home Page Specific Styles */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 102, 204, 0.7), rgba(0, 102, 204, 0.7)), url('assets/images/hero.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-top: 20px;
+            opacity: 0.9;
+            line-height: 1.6;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Categories Section */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+
+        /* Why Choose Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-light);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .stars {
+            color: #f1c40f;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #f1c40f;
+            margin-bottom: 15px;
+        }
+
+        /* Products Grid for Featured Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 991px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Global Cart State (No JavaScript) -->
+    <input type="checkbox" id="cart-sidebar-toggle" style="display: none;">
+    <input type="checkbox" id="p1" class="cart-checkbox">
+    <input type="checkbox" id="p2" class="cart-checkbox">
+    <input type="checkbox" id="p3" class="cart-checkbox">
+    <input type="checkbox" id="p4" class="cart-checkbox">
+    <input type="checkbox" id="p5" class="cart-checkbox">
+    <input type="checkbox" id="p6" class="cart-checkbox">
+    <input type="checkbox" id="p7" class="cart-checkbox">
+    <input type="checkbox" id="p8" class="cart-checkbox">
+    <div class="cart-overlay-bg"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-medical"></i>
+                Pharma<span>Care</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="categories.html" class="nav-link">Categories</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="products.html" class="btn btn-primary">Shop Now</a>
+            </div>
+            <div class="nav-icons">
+                <label for="cart-sidebar-toggle" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge"></span>
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <label for="cart-sidebar-toggle" class="close-cart"><i class="fas fa-times"></i></label>
+        </div>
+        <div class="cart-items-list">
+            <!-- Empty Message -->
+            <div class="cart-empty-message">
+                <i class="fas fa-shopping-basket" style="font-size: 3rem; margin-bottom: 20px; color: #ddd;"></i>
+                <p>Your cart is empty.</p>
+                <a href="products.html" class="btn btn-outline" style="margin-top: 20px;">Shop Now</a>
+            </div>
+
+            <!-- Cart Item P1 -->
+            <div class="cart-item item-p1">
+                <img src="assets/images/cat_tablets.png" alt="Amoxicillin" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Amoxicillin 500mg</h4>
+                    <p>₹1,038</p>
+                </div>
+                <label for="p1" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Cart Item P2 -->
+            <div class="cart-item item-p2">
+                <img src="assets/images/cat_tablets.png" alt="Paracetamol" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Paracetamol 650mg</h4>
+                    <p>₹415</p>
+                </div>
+                <label for="p2" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Cart Item P3 -->
+            <div class="cart-item item-p3">
+                <img src="assets/images/cat_supplements.png" alt="Vitamin C" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Vitamin C 1000mg</h4>
+                    <p>₹1,245</p>
+                </div>
+                <label for="p3" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Cart Item P4 -->
+            <div class="cart-item item-p4">
+                <img src="assets/images/cat_medical_equipment.png" alt="Thermometer" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Digital Thermometer</h4>
+                    <p>₹2,075</p>
+                </div>
+                <label for="p4" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Cart Item P5 -->
+            <div class="cart-item item-p5">
+                <img src="assets/images/cat_personal_care.png" alt="Face Mask" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Face Mask N95</h4>
+                    <p>₹291</p>
+                </div>
+                <label for="p5" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Cart Item P6 -->
+            <div class="cart-item item-p6">
+                <img src="assets/images/cat_supplements.png" alt="Omega-3" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Omega-3 Fish Oil</h4>
+                    <p>₹1,494</p>
+                </div>
+                <label for="p6" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Cart Item P7 -->
+            <div class="cart-item item-p7">
+                <img src="assets/images/cat_personal_care.png" alt="Bandages" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Titanium Bandageses</h4>
+                    <p>₹374</p>
+                </div>
+                <label for="p7" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Cart Item P8 -->
+            <div class="cart-item item-p8">
+                <img src="assets/images/cat_personal_care.png" alt="Sanitizer" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Hand Sanitizer</h4>
+                    <p>₹498</p>
+                </div>
+                <label for="p8" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span>(Checkout on next update)</span>
+            </div>
+            <label for="payment-toggle" class="btn btn-primary btn-checkout" style="display: block; text-align: center; cursor: pointer;">Proceed to Pay</label>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <input type="checkbox" id="payment-toggle" hidden>
+    <div class="payment-modal-overlay">
+        <div class="payment-modal">
+            <div class="cart-header" style="border-bottom: 1px solid #eee; padding-bottom: 15px; padding-left: 0; padding-right: 0; padding-top: 0; display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="font-size: 1.5rem; color: var(--primary-color); margin: 0;">Payment Options</h2>
+                <label for="payment-toggle" class="close-cart" style="cursor: pointer; font-size: 1.5rem;"><i class="fas fa-times"></i></label>
+            </div>
+            <div class="payment-options" style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-qrcode" style="margin-right: 15px; width: 20px; text-align: center;"></i> UPI</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-credit-card" style="margin-right: 15px; width: 20px; text-align: center;"></i> Cards</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-university" style="margin-right: 15px; width: 20px; text-align: center;"></i> Net Banking</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-money-bill-wave" style="margin-right: 15px; width: 20px; text-align: center;"></i> Cash on Delivery</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="blur-reveal">
+                    <i class="fas fa-hand-holding-medical float-icon"></i> Trusted Online Pharmacy
+                    <span class="fade-in-up delay-2">Your health is our top priority. Get 100% genuine medicines and
+                        premium healthcare essentials
+                        delivered directly to your doorstep with expert care.</span>
+                </h1>
+                <div class="hero-btns fade-in-up delay-3">
+                    <a href="products.html" class="btn btn-primary pulse-glow">Order Now</a>
+                    <a href="about.html" class="btn btn-outline" style="border-color: white; color: white;">Learn
+                        More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="animate-title">
+                    <span class="split-left">Browse</span>
+                    <span class="split-right">Categories</span>
+                </h2>
+                <div class="underline"></div>
+            </div>
+            <div class="categories-grid">
+                <a href="categories.html" class="card category-card animate-card delay-1">
+                    <img src="assets/images/cat_tablets.png" alt="Tablets"
+                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+                    <h3>Tablets</h3>
+                </a>
+                <a href="categories.html" class="card category-card animate-card delay-2">
+                    <img src="assets/images/cat_syrups.png" alt="Syrups"
+                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+                    <h3>Syrups</h3>
+                </a>
+                <a href="categories.html" class="card category-card animate-card delay-3">
+                    <img src="assets/images/cat_baby_care.png" alt="Baby Care"
+                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+                    <h3>Baby Care</h3>
+                </a>
+                <a href="categories.html" class="card category-card animate-card delay-4">
+                    <img src="assets/images/cat_personal_care.png" alt="Personal Care"
+                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+                    <h3>Personal Care</h3>
+                </a>
+                <a href="categories.html" class="card category-card animate-card delay-5">
+                    <img src="assets/images/cat_medical_equipment.png" alt="Medical Equipment"
+                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+                    <h3>Medical Equipment</h3>
+                </a>
+                <a href="categories.html" class="card category-card animate-card delay-1">
+                    <img src="assets/images/cat_supplements.png" alt="Health Supplements"
+                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+                    <h3>Health Supplements</h3>
+                </a>
+                <a href="categories.html" class="card category-card animate-card delay-2">
+                    <img src="assets/images/cat_surgical_supplies.png" alt="Surgical Supplies"
+                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+                    <h3>Surgical Supplies</h3>
+                </a>
+                <a href="categories.html" class="card category-card animate-card delay-3">
+                    <img src="assets/images/cat_ayurvedic.png" alt="Ayurvedic Medicine"
+                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+                    <h3>Ayurvedic Medicine</h3>
+                </a>
+                <a href="categories.html" class="card category-card animate-card delay-4">
+                    <img src="assets/images/cat_skin_care.png" alt="Skin Care"
+                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+                    <h3>Skin Care</h3>
+                </a>
+                <a href="categories.html" class="card category-card animate-card delay-5">
+                    <img src="assets/images/cat_diabetic_care.png" alt="Diabetic Care"
+                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+                    <h3>Diabetic Care</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section-padding" style="background: white;">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="animate-title">
+                    <span class="split-left">Featured</span>
+                    <span class="split-right">Products</span>
+                </h2>
+                <div class="underline"></div>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card p1-card animate-product delay-1">
+                    <span class="badge"><i class="fas fa-check-circle"></i> In Stock</span>
+                    <div class="product-img">
+                        <img src="assets/images/cat_tablets.png" alt="Amoxicillin"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3>Amoxicillin 500mg</h3>
+                        <p class="product-price">₹1,038</p>
+                        <div class="product-btns">
+                            <label for="modal-1" class="btn btn-outline">View Details</label>
+                            <label for="p1" class="btn btn-primary cart-btn-sm"><i
+                                    class="fas fa-shopping-cart"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card p2-card animate-product delay-2">
+                    <span class="badge"><i class="fas fa-check-circle"></i> In Stock</span>
+                    <div class="product-img">
+                        <img src="assets/images/cat_tablets.png" alt="Paracetamol"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3>Paracetamol 650mg</h3>
+                        <p class="product-price">₹415</p>
+                        <div class="product-btns">
+                            <label for="modal-2" class="btn btn-outline">View Details</label>
+                            <label for="p2" class="btn btn-primary cart-btn-sm"><i
+                                    class="fas fa-shopping-cart"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card p3-card animate-product delay-3">
+                    <span class="badge"><i class="fas fa-check-circle"></i> In Stock</span>
+                    <div class="product-img">
+                        <img src="assets/images/cat_supplements.png" alt="Vitamin C"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3>Vitamin C 1000mg</h3>
+                        <p class="product-price">₹1,245</p>
+                        <div class="product-btns">
+                            <label for="modal-3" class="btn btn-outline">View Details</label>
+                            <label for="p3" class="btn btn-primary cart-btn-sm"><i
+                                    class="fas fa-shopping-cart"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card p4-card animate-product delay-1">
+                    <span class="badge"><i class="fas fa-check-circle"></i> In Stock</span>
+                    <div class="product-img">
+                        <img src="assets/images/cat_medical_equipment.png" alt="Thermometer"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3>Digital Thermometer</h3>
+                        <p class="product-price">₹2,075</p>
+                        <div class="product-btns">
+                            <label for="modal-4" class="btn btn-outline">View Details</label>
+                            <label for="p4" class="btn btn-primary cart-btn-sm"><i
+                                    class="fas fa-shopping-cart"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card p5-card animate-product delay-2">
+                    <span class="badge"><i class="fas fa-check-circle"></i> In Stock</span>
+                    <div class="product-img">
+                        <img src="assets/images/cat_personal_care.png" alt="Face Mask"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3>Face Mask N95</h3>
+                        <p class="product-price">₹291</p>
+                        <div class="product-btns">
+                            <label for="modal-5" class="btn btn-outline">View Details</label>
+                            <label for="p5" class="btn btn-primary cart-btn-sm"><i
+                                    class="fas fa-shopping-cart"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card p6-card animate-product delay-3">
+                    <span class="badge"><i class="fas fa-check-circle"></i> In Stock</span>
+                    <div class="product-img">
+                        <img src="assets/images/cat_supplements.png" alt="Omega-3"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3>Omega-3 Fish Oil</h3>
+                        <p class="product-price">₹1,494</p>
+                        <div class="product-btns">
+                            <label for="modal-6" class="btn btn-outline">View Details</label>
+                            <label for="p6" class="btn btn-primary cart-btn-sm"><i
+                                    class="fas fa-shopping-cart"></i></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="products.html" class="btn btn-primary" style="padding: 12px 40px; font-weight: 600;">View More
+                    Products</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="animate-title">
+                    <span class="split-left">Why</span>
+                    <span class="split-right">Choose Us?</span>
+                </h2>
+                <div class="underline"></div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item fade-in-up delay-1">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <h3>24/7 Service</h3>
+                    <p>We are available round the clock to assist you with your medical needs.</p>
+                </div>
+                <div class="feature-item fade-in-up delay-2">
+                    <div class="feature-icon"><i class="fas fa-truck"></i></div>
+                    <h3>Fast Delivery</h3>
+                    <p>Lightning fast delivery to your doorstep within hours.</p>
+                </div>
+                <div class="feature-item fade-in-up delay-3">
+                    <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                    <h3>Certified Pharmacist</h3>
+                    <p>Get expert advice from our highly qualified pharmacists.</p>
+                </div>
+                <div class="feature-item fade-in-up delay-4">
+                    <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                    <h3>Genuine Medicines</h3>
+                    <p>100% authentic and genuine medicines sourced directly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding" style="background: var(--primary-light);">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in-scale delay-1">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Very fast delivery and the medicines were authentic. Highly recommended for everyone."</p>
+                    <h4 style="margin-top: 20px;">- John Doe</h4>
+                </div>
+                <div class="testimonial-card fade-in-scale delay-2">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"The pharmacists are very helpful and provided great guidance regarding my prescription."</p>
+                    <h4 style="margin-top: 20px;">- Sarah Smith</h4>
+                </div>
+                <div class="testimonial-card fade-in-scale delay-3">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Best online pharmacy in the country. Prices are very reasonable and service is top notch."</p>
+                    <h4 style="margin-top: 20px;">- Mike Wilson</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section-padding pulse-glow"
+        style="background: var(--primary-color); color: white; text-align: center;">
+        <div class="container fade-in-up">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;" class="blur-reveal">Order Your Medicines Easily</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9;" class="fade-in-up delay-2">Download our app
+                or order directly from our
+                website for exclusive discounts.</p>
+            <a href="products.html" class="btn pulse-glow"
+                style="background: white; color: var(--primary-color); display: inline-block;">Order Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col fade-in-up delay-1">
+                    <a href="index.html" class="logo" style="color: white; margin-bottom: 20px;">
+                        <i class="fas fa-hand-holding-medical float-icon"></i>
+                        Pharma<span>Care</span>
+                    </a>
+                    <p style="opacity: 0.7; margin-top: 20px;">Your trusted health partner providing quality medicines
+                        and healthcare products at your doorstep.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col fade-in-up delay-2">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in-up delay-3">
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="categories.html">Tablets</a></li>
+                        <li><a href="categories.html">Syrups</a></li>
+                        <li><a href="categories.html">Baby Care</a></li>
+                        <li><a href="categories.html">Personal Care</a></li>
+                        <li><a href="categories.html">Supplements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in-up delay-4">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"
+                                style="margin-right: 10px; color: var(--primary-color);"></i> 123 Medical St, Health
+                            City</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary-color);"></i> +1 234
+                            567 890</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary-color);"></i>
+                            info@pharmacare.com</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px; color: var(--primary-color);"></i> Mon -
+                            Sat: 9:00 - 22:00</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary pulse-glow"
+                        style="margin-top: 15px; display: inline-block;">Contact Form</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PharmaCare Pharmacy. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modals -->
+    <input type="checkbox" id="modal-1" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p1-modal">
+            <label for="modal-1" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_tablets.png" alt="Amoxicillin"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Amoxicillin 500mg</h3>
+                    <p class="modal-description">Amoxicillin is a penicillin antibiotic that fights bacteria. It is used
+                        to treat many different types of infection caused by bacteria, such as tonsillitis, bronchitis,
+                        pneumonia, and infections of the ear, nose, throat, skin, or urinary tract.</p>
+                    <p class="product-price">₹1,038</p>
+                    <label for="p1" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-2" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p2-modal">
+            <label for="modal-2" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_tablets.png" alt="Paracetamol"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Paracetamol 650mg</h3>
+                    <p class="modal-description">Paracetamol is a commonly used medicine that can help treat pain and
+                        reduce a high temperature (fever). It is typically used to relieve mild or moderate pain, such
+                        as headaches, toothache or sprains, and reduce fevers caused by illnesses such as colds and flu.
+                    </p>
+                    <p class="product-price">₹415</p>
+                    <label for="p2" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-3" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p3-modal">
+            <label for="modal-3" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_supplements.png" alt="Vitamin C"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Vitamin C 1000mg</h3>
+                    <p class="modal-description">Vitamin C is an essential vitamin, meaning your body can't produce it.
+                        Yet, it has many roles and has been linked to impressive health benefits. It is a powerful
+                        antioxidant that can strengthen your body's natural defenses.</p>
+                    <p class="product-price">₹1,245</p>
+                    <label for="p3" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-4" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p4-modal">
+            <label for="modal-4" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_medical_equipment.png" alt="Thermometer"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Digital Thermometer</h3>
+                    <p class="modal-description">High-precision Digital Thermometer for accurate body temperature
+                        measurement. Features a quick-read display, fever alarm, and memory recall. Safe for oral,
+                        rectal, or underarm use for all ages.</p>
+                    <p class="product-price">₹2,075</p>
+                    <label for="p4" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-5" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p5-modal">
+            <label for="modal-5" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_personal_care.png" alt="Face Mask"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Face Mask N95</h3>
+                    <p class="modal-description">N95 respirator masks are designed to provide professional-grade
+                        protection against airborne particles. These masks filter out at least 95% of airborne
+                        particles, providing a secure and comfortable fit.</p>
+                    <p class="product-price">₹291</p>
+                    <label for="p5" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-6" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p6-modal">
+            <label for="modal-6" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_supplements.png" alt="Omega-3"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Omega-3 Fish Oil</h3>
+                    <p class="modal-description">Omega-3 fatty acids are essential fats that have numerous health
+                        benefits. They are known for supporting heart health, reducing inflammation, and promoting brain
+                        function. Each serving provides high-quality EPA and DHA.</p>
+                    <p class="product-price">₹1,494</p>
+                    <label for="p6" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-7" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p7-modal">
+            <label for="modal-7" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_personal_care.png" alt="Bandages"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Titanium Bandageses</h3>
+                    <p class="modal-description">Sterile Titanium Bandageses for minor cuts and scrapes. Features a
+                        breathable design and a non-stick pad for comfortable healing. Flexible material stays in place
+                        even when wet.</p>
+                    <p class="product-price">₹374</p>
+                    <label for="p7" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-8" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p8-modal">
+            <label for="modal-8" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_personal_care.png" alt="Sanitizer"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Hand Sanitizer</h3>
+                    <p class="modal-description">Advanced hand Sanitizer that kills 99.99% of germs. Enriched with Aloe
+                        Vera and Vitamin E to keep your hands moisturized and soft. Quick-drying and perfect for
+                        on-the-go hygiene.</p>
+                    <p class="product-price">₹498</p>
+                    <label for="p8" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/animations.js"></script>
+</body>
+
+</html>
+
+

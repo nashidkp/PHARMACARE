@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | PharmaCare Pharmacy</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .page-header {
+            padding: 120px 0 60px;
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+        }
+
+        .products-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        /* Sidebar Filter */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 8px;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .filter-item:hover {
+            color: var(--primary-color);
+        }
+
+        .filter-item input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Products Listing */
+        .products-listing {
+            flex-grow: 1;
+        }
+
+        .products-grid-inner {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        /* Product Card Base Style */
+        .product-card {
+            display: block;
+            /* Managed by JS */
+        }
+
+        /* Active Pagination Style */
+        .pagination-trigger {
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .pagination-link.active {
+            background: var(--primary-color) !important;
+            color: white !important;
+            border-color: var(--primary-color) !important;
+        }
+
+        @media (max-width: 991px) {
+            .products-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .filter-group {
+                flex: 1;
+                min-width: 200px;
+            }
+        }
+
+        /* Unified Pagination States */
+        .pagination-trigger.active {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+            border-color: var(--primary-color) !important;
+        }
+
+        .pagination-trigger.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .pagination-trigger:hover:not(.disabled):not(.active) {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Global Cart State -->
+    <input type="checkbox" id="cart-sidebar-toggle" style="display: none;">
+
+
+    <input type="checkbox" id="p1" class="cart-checkbox">
+    <input type="checkbox" id="p2" class="cart-checkbox">
+    <input type="checkbox" id="p3" class="cart-checkbox">
+    <input type="checkbox" id="p4" class="cart-checkbox">
+    <input type="checkbox" id="p5" class="cart-checkbox">
+    <input type="checkbox" id="p6" class="cart-checkbox">
+    <input type="checkbox" id="p7" class="cart-checkbox">
+    <input type="checkbox" id="p8" class="cart-checkbox">
+    <input type="checkbox" id="p9" class="cart-checkbox">
+    <input type="checkbox" id="p10" class="cart-checkbox">
+    <input type="checkbox" id="p11" class="cart-checkbox">
+    <input type="checkbox" id="p12" class="cart-checkbox">
+    <input type="checkbox" id="p13" class="cart-checkbox">
+    <input type="checkbox" id="p14" class="cart-checkbox">
+    <input type="checkbox" id="p15" class="cart-checkbox">
+    <input type="checkbox" id="p16" class="cart-checkbox">
+    <input type="checkbox" id="p17" class="cart-checkbox">
+    <input type="checkbox" id="p18" class="cart-checkbox">
+    <div class="cart-overlay-bg"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-medical"></i>
+                Pharma<span>Care</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="categories.html" class="nav-link">Categories</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-auth" style="display: flex; gap: 10px; align-items: center; margin-left: 20px;">
+                <a href="login.html" class="btn btn-login">Login</a>
+            </div>
+            <div class="nav-icons">
+                <label for="cart-sidebar-toggle" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge"></span>
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <label for="cart-sidebar-toggle" class="close-cart"><i class="fas fa-times"></i></label>
+        </div>
+        <div class="cart-items-list">
+            <!-- Empty Message -->
+            <div class="cart-empty-message">
+                <i class="fas fa-shopping-basket" style="font-size: 3rem; margin-bottom: 20px; color: #ddd;"></i>
+                <p>Your cart is empty.</p>
+                <a href="products.html" class="btn btn-outline" style="margin-top: 20px;">Shop Now</a>
+            </div>
+
+            <!-- Cart Items P1 - P12 -->
+            <!-- Item 1 -->
+            <div class="cart-item item-p1" data-price="1038">
+                <img src="assets/images/cat_tablets.png" alt="Amoxicillin" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Amoxicillin 500mg</h4>
+                    <p>₹1,038</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p1">-</button>
+                        <span class="qty-val" id="qty-p1">1</span>
+                        <button class="qty-btn plus" data-id="p1">+</button>
+                    </div>
+                </div>
+                <label for="p1" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 2 -->
+            <div class="cart-item item-p2" data-price="415">
+                <img src="assets/images/cat_tablets.png" alt="Paracetamol" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Paracetamol 650mg</h4>
+                    <p>₹415</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p2">-</button>
+                        <span class="qty-val" id="qty-p2">1</span>
+                        <button class="qty-btn plus" data-id="p2">+</button>
+                    </div>
+                </div>
+                <label for="p2" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 3 -->
+            <div class="cart-item item-p3" data-price="1245">
+                <img src="assets/images/cat_supplements.png" alt="Vitamin C" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Vitamin C 1000mg</h4>
+                    <p>₹1,245</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p3">-</button>
+                        <span class="qty-val" id="qty-p3">1</span>
+                        <button class="qty-btn plus" data-id="p3">+</button>
+                    </div>
+                </div>
+                <label for="p3" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 4 -->
+            <div class="cart-item item-p4" data-price="2075">
+                <img src="assets/images/cat_medical_equipment.png" alt="Thermometer" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Digital Thermometer</h4>
+                    <p>₹2,075</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p4">-</button>
+                        <span class="qty-val" id="qty-p4">1</span>
+                        <button class="qty-btn plus" data-id="p4">+</button>
+                    </div>
+                </div>
+                <label for="p4" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 5 -->
+            <div class="cart-item item-p5" data-price="249">
+                <img src="assets/images/cat_personal_care.png" alt="Face Mask" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>N95 Face Mask</h4>
+                    <p>₹249</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p5">-</button>
+                        <span class="qty-val" id="qty-p5">1</span>
+                        <button class="qty-btn plus" data-id="p5">+</button>
+                    </div>
+                </div>
+                <label for="p5" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 6 -->
+            <div class="cart-item item-p6" data-price="1660">
+                <img src="assets/images/cat_supplements.png" alt="Omega-3" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Omega-3 Fish Oil</h4>
+                    <p>₹1,660</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p6">-</button>
+                        <span class="qty-val" id="qty-p6">1</span>
+                        <button class="qty-btn plus" data-id="p6">+</button>
+                    </div>
+                </div>
+                <label for="p6" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 7 -->
+            <div class="cart-item item-p7" data-price="374">
+                <img src="assets/images/cat_personal_care.png" alt="Bandages" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Titanium Bandageses</h4>
+                    <p>₹374</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p7">-</button>
+                        <span class="qty-val" id="qty-p7">1</span>
+                        <button class="qty-btn plus" data-id="p7">+</button>
+                    </div>
+                </div>
+                <label for="p7" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 8 -->
+            <div class="cart-item item-p8" data-price="498">
+                <img src="assets/images/cat_personal_care.png" alt="Sanitizer" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Hand Sanitizer</h4>
+                    <p>₹498</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p8">-</button>
+                        <span class="qty-val" id="qty-p8">1</span>
+                        <button class="qty-btn plus" data-id="p8">+</button>
+                    </div>
+                </div>
+                <label for="p8" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 9 -->
+            <div class="cart-item item-p9" data-price="830">
+                <img src="assets/images/cat_syrups.png" alt="Syringes" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Insulin Syringes</h4>
+                    <p>₹830</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p9">-</button>
+                        <span class="qty-val" id="qty-p9">1</span>
+                        <button class="qty-btn plus" data-id="p9">+</button>
+                    </div>
+                </div>
+                <label for="p9" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 10 -->
+            <div class="cart-item item-p10" data-price="1826">
+                <img src="assets/images/cat_supplements.png" alt="Herbal" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Herbal Pain Relief</h4>
+                    <p>₹1,826</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p10">-</button>
+                        <span class="qty-val" id="qty-p10">1</span>
+                        <button class="qty-btn plus" data-id="p10">+</button>
+                    </div>
+                </div>
+                <label for="p10" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 11 -->
+            <div class="cart-item item-p11" data-price="706">
+                <img src="assets/images/cat_personal_care.png" alt="Eye Drops" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Eye Drops</h4>
+                    <p>₹706</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p11">-</button>
+                        <span class="qty-val" id="qty-p11">1</span>
+                        <button class="qty-btn plus" data-id="p11">+</button>
+                    </div>
+                </div>
+                <label for="p11" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 12 -->
+            <div class="cart-item item-p12" data-price="3735">
+                <img src="assets/images/cat_medical_equipment.png" alt="Stethoscope" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Stethoscope</h4>
+                    <p>₹3,735</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p12">-</button>
+                        <span class="qty-val" id="qty-p12">1</span>
+                        <button class="qty-btn plus" data-id="p12">+</button>
+                    </div>
+                </div>
+                <label for="p12" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 13 -->
+            <div class="cart-item item-p13" data-price="830">
+                <img src="assets/images/cat_personal_care.png" alt="Moisturizer" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Cetaphil Moisturizer</h4>
+                    <p>₹830</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p13">-</button>
+                        <span class="qty-val" id="qty-p13">1</span>
+                        <button class="qty-btn plus" data-id="p13">+</button>
+                    </div>
+                </div>
+                <label for="p13" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 14 -->
+            <div class="cart-item item-p14" data-price="1245">
+                <img src="assets/images/cat_supplements.png" alt="Ashwagandha" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Ashwagandha Capsules</h4>
+                    <p>₹1,245</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p14">-</button>
+                        <span class="qty-val" id="qty-p14">1</span>
+                        <button class="qty-btn plus" data-id="p14">+</button>
+                    </div>
+                </div>
+                <label for="p14" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 15 -->
+            <div class="cart-item item-p15" data-price="2905">
+                <img src="assets/images/cat_medical_equipment.png" alt="Glucose Monitor" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Blood Glucose Monitor</h4>
+                    <p>₹2,905</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p15">-</button>
+                        <span class="qty-val" id="qty-p15">1</span>
+                        <button class="qty-btn plus" data-id="p15">+</button>
+                    </div>
+                </div>
+                <label for="p15" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 16 -->
+            <div class="cart-item item-p16" data-price="1660">
+                <img src="assets/images/cat_medical_equipment.png" alt="Knee Brace" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Orthopedic Knee Brace</h4>
+                    <p>₹1,660</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p16">-</button>
+                        <span class="qty-val" id="qty-p16">1</span>
+                        <button class="qty-btn plus" data-id="p16">+</button>
+                    </div>
+                </div>
+                <label for="p16" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 17 -->
+            <div class="cart-item item-p17" data-price="498">
+                <img src="assets/images/cat_syrups.png" alt="Multivitamin" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Multivitamin Syrup</h4>
+                    <p>₹498</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p17">-</button>
+                        <span class="qty-val" id="qty-p17">1</span>
+                        <button class="qty-btn plus" data-id="p17">+</button>
+                    </div>
+                </div>
+                <label for="p17" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+            <!-- Item 18 -->
+            <div class="cart-item item-p18" data-price="249">
+                <img src="assets/images/cat_personal_care.png" alt="Vaporub" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h4>Vaporub Relief Balm</h4>
+                    <p>₹249</p>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-id="p18">-</button>
+                        <span class="qty-val" id="qty-p18">1</span>
+                        <button class="qty-btn plus" data-id="p18">+</button>
+                    </div>
+                </div>
+                <label for="p18" class="remove-item"><i class="fas fa-trash-alt"></i></label>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span>Calculating...</span>
+            </div>
+            <label for="payment-toggle" class="btn btn-primary btn-checkout" style="display: block; text-align: center; cursor: pointer;">Proceed to Pay</label>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <input type="checkbox" id="payment-toggle" hidden>
+    <div class="payment-modal-overlay">
+        <div class="payment-modal">
+            <div class="cart-header" style="border-bottom: 1px solid #eee; padding-bottom: 15px; padding-left: 0; padding-right: 0; padding-top: 0; display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="font-size: 1.5rem; color: var(--primary-color); margin: 0;">Payment Options</h2>
+                <label for="payment-toggle" class="close-cart" style="cursor: pointer; font-size: 1.5rem;"><i class="fas fa-times"></i></label>
+            </div>
+            <div class="payment-options" style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-qrcode" style="margin-right: 15px; width: 20px; text-align: center;"></i> UPI</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-credit-card" style="margin-right: 15px; width: 20px; text-align: center;"></i> Cards</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-university" style="margin-right: 15px; width: 20px; text-align: center;"></i> Net Banking</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left; padding: 15px;"><i class="fas fa-money-bill-wave" style="margin-right: 15px; width: 20px; text-align: center;"></i> Cash on Delivery</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Our Products</h1>
+            <p>High-quality medicines and healthcare products for you.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="products-container">
+                <!-- Sidebar Filter -->
+                <aside class="sidebar">
+                    <div class="filter-group">
+                        <h4>Categories</h4>
+                        <label class="filter-item"><input type="checkbox" name="category" value="all" checked> All
+                            Products</label>
+                        <label class="filter-item"><input type="checkbox" name="category" value="Tablets">
+                            Tablets</label>
+                        <label class="filter-item"><input type="checkbox" name="category" value="Syrups"> Syrups</label>
+                        <label class="filter-item"><input type="checkbox" name="category" value="Personal Care">
+                            Personal Care</label>
+                        <label class="filter-item"><input type="checkbox" name="category" value="Supplements">
+                            Supplements</label>
+                        <label class="filter-item"><input type="checkbox" name="category" value="Equipment">
+                            Equipment</label>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <label class="filter-item"><input type="radio" name="price" value="all" checked> All
+                            Prices</label>
+                        <label class="filter-item"><input type="radio" name="price" value="under-1000"> Under
+                            ₹1,000</label>
+                        <label class="filter-item"><input type="radio" name="price" value="1000-5000"> ₹1,000 -
+                            ₹5,000</label>
+                        <label class="filter-item"><input type="radio" name="price" value="above-5000"> Above
+                            ₹5,000</label>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Availability</h4>
+                        <label class="filter-item"><input type="checkbox" name="availability" value="in-stock" checked>
+                            In Stock</label>
+                        <label class="filter-item"><input type="checkbox" name="availability" value="out-of-stock"> Out
+                            of Stock</label>
+                    </div>
+                    <button class="btn btn-primary" id="apply-filters-btn" style="width: 100%;">Apply Filters</button>
+                    <button class="btn btn-outline" id="reset-filters-btn" style="width: 100%; margin-top: 10px;">Reset
+                        Filters</button>
+                </aside>
+
+                <main id="main-content">
+                    <!-- Products Hero -->
+                    <!-- Products Grid -->
+                    <div class="products-listing">
+                        <div id="no-products-message" style="display: none; text-align: center; padding: 40px; font-size: 1.2rem; color: #666; width: 100%;">
+                            <i class="fas fa-box-open" style="font-size: 3rem; margin-bottom: 20px; color: #ccc;"></i>
+                            <p>Oops! There are no products matching your filters.</p>
+                        </div>
+                        <div class="products-grid-inner">
+                            <!-- Product 1 -->
+                            <div class="product-card p1-card" data-category="Tablets" data-price="1038"
+                                data-stock="in-stock">
+                                <span class="badge"><i class="fas fa-check-circle"></i> In Stock</span>
+                                <div class="product-img"><img src="assets/images/cat_tablets.png" alt="Amoxicillin"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Amoxicillin 500mg</h3>
+                                    <p class="product-price">₹1,038</p>
+                                    <div class="product-btns">
+                                        <label for="modal-1" class="btn btn-outline">Details</label>
+                                        <label for="p1" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 2 -->
+                            <div class="product-card p2-card" data-category="Tablets" data-price="415"
+                                data-stock="in-stock">
+                                <span class="badge">New</span>
+                                <div class="product-img"><img src="assets/images/cat_tablets.png" alt="Paracetamol"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Paracetamol 650mg</h3>
+                                    <p class="product-price">₹415</p>
+                                    <div class="product-btns">
+                                        <label for="modal-2" class="btn btn-outline">Details</label>
+                                        <label for="p2" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 3 -->
+                            <div class="product-card p3-card" data-category="Supplements" data-price="1245"
+                                data-stock="out-of-stock">
+                                <span class="badge out-of-stock">Out of Stock</span>
+                                <div class="product-img"><img src="assets/images/cat_supplements.png" alt="Vitamin C"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Vitamin C 1000mg</h3>
+                                    <p class="product-price">₹1,245</p>
+                                    <div class="product-btns">
+                                        <label for="modal-3" class="btn btn-outline">Details</label>
+                                        <label for="modal-notify" class="btn btn-outline cart-btn-sm" style="cursor: pointer;"><i class="fas fa-bell"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 4 -->
+                            <div class="product-card p4-card" data-category="Equipment" data-price="2075"
+                                data-stock="in-stock">
+                                <div class="product-img"><img src="assets/images/cat_medical_equipment.png"
+                                        alt="Thermometer" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Digital Thermometer</h3>
+                                    <p class="product-price">₹2,075</p>
+                                    <div class="product-btns">
+                                        <label for="modal-4" class="btn btn-outline">Details</label>
+                                        <label for="p4" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 5 -->
+                            <div class="product-card p5-card" data-category="Personal Care" data-price="249"
+                                data-stock="in-stock">
+                                <span class="badge"><i class="fas fa-check-circle"></i> In Stock</span>
+                                <div class="product-img"><img src="assets/images/cat_personal_care.png" alt="Face Mask"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>N95 Face Mask</h3>
+                                    <p class="product-price">₹249</p>
+                                    <div class="product-btns">
+                                        <label for="modal-5" class="btn btn-outline">Details</label>
+                                        <label for="p5" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 6 -->
+                            <div class="product-card p6-card" data-category="Supplements" data-price="1660"
+                                data-stock="in-stock">
+                                <span class="badge">Trending</span>
+                                <div class="product-img"><img src="assets/images/cat_supplements.png" alt="Omega-3"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Omega-3 Fish Oil</h3>
+                                    <p class="product-price">₹1,660</p>
+                                    <div class="product-btns">
+                                        <label for="modal-6" class="btn btn-outline">Details</label>
+                                        <label for="p6" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+<!-- Product 7 -->
+                            <div class="product-card p7-card" data-category="Personal Care" data-price="374"
+                                data-stock="in-stock">
+                                <div class="product-img"><img src="assets/images/cat_personal_care.png" alt="Bandages"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Soft Cotton Bandages</h3>
+                                    <p class="product-price">₹374</p>
+                                    <div class="product-btns">
+                                        <label for="modal-7" class="btn btn-outline">Details</label>
+                                        <label for="p7" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 8 -->
+                            <div class="product-card p8-card" data-category="Personal Care" data-price="498"
+                                data-stock="in-stock">
+                                <div class="product-img"><img src="assets/images/cat_personal_care.png" alt="Sanitizer"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Aloe Vera Sanitizer</h3>
+                                    <p class="product-price">₹498</p>
+                                    <div class="product-btns">
+                                        <label for="modal-8" class="btn btn-outline">Details</label>
+                                        <label for="p8" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 9 -->
+                            <div class="product-card p9-card" data-category="Syrups" data-price="830"
+                                data-stock="in-stock">
+                                <div class="product-img"><img src="assets/images/cat_syrups.png" alt="Syringes"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Insulin Syringes</h3>
+                                    <p class="product-price">₹830</p>
+                                    <div class="product-btns">
+                                        <label for="modal-9" class="btn btn-outline">Details</label>
+                                        <label for="p9" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 10 -->
+                            <div class="product-card p10-card" data-category="Supplements" data-price="1826"
+                                data-stock="in-stock">
+                                <div class="product-img"><img src="assets/images/cat_supplements.png" alt="Herbal"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Herbal Pain Relief</h3>
+                                    <p class="product-price">₹1,826</p>
+                                    <div class="product-btns">
+                                        <label for="modal-10" class="btn btn-outline">Details</label>
+                                        <label for="p10" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 11 -->
+                            <div class="product-card p11-card" data-category="Personal Care" data-price="706"
+                                data-stock="in-stock">
+                                <div class="product-img"><img src="assets/images/cat_personal_care.png" alt="Eye Drops"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Eye Drops (Moisturizing)</h3>
+                                    <p class="product-price">₹706</p>
+                                    <div class="product-btns">
+                                        <label for="modal-11" class="btn btn-outline">Details</label>
+                                        <label for="p11" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 12 -->
+                            <div class="product-card p12-card" data-category="Equipment" data-price="3735"
+                                data-stock="in-stock">
+                                <div class="product-img"><img src="assets/images/cat_medical_equipment.png"
+                                        alt="Stethoscope" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Modern Stethoscope</h3>
+                                    <p class="product-price">₹3,735</p>
+                                    <div class="product-btns">
+                                        <label for="modal-12" class="btn btn-outline">Details</label>
+                                        <label for="p12" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 13 -->
+                            <div class="product-card p13-card" data-category="Personal Care" data-price="830"
+                                data-stock="in-stock">
+                                <span class="badge"><i class="fas fa-check-circle"></i> In Stock</span>
+                                <div class="product-img"><img src="assets/images/cat_personal_care.png"
+                                        alt="Moisturizer" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Cetaphil Moisturizer</h3>
+                                    <p class="product-price">₹830</p>
+                                    <div class="product-btns">
+                                        <label for="modal-13" class="btn btn-outline">Details</label>
+                                        <label for="p13" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 14 -->
+                            <div class="product-card p14-card" data-category="Supplements" data-price="1245"
+                                data-stock="in-stock">
+                                <span class="badge">New</span>
+                                <div class="product-img"><img src="assets/images/cat_supplements.png" alt="Ashwagandha"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Ashwagandha Capsules</h3>
+                                    <p class="product-price">₹1,245</p>
+                                    <div class="product-btns">
+                                        <label for="modal-14" class="btn btn-outline">Details</label>
+                                        <label for="p14" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 15 -->
+                            <div class="product-card p15-card" data-category="Equipment" data-price="2905"
+                                data-stock="in-stock">
+                                <span class="badge">Top Choice</span>
+                                <div class="product-img"><img src="assets/images/cat_medical_equipment.png"
+                                        alt="Glucose Monitor" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <div class="product-info">
+                                    <h3>Blood Glucose Monitor</h3>
+                                    <p class="product-price">₹2,905</p>
+                                    <div class="product-btns">
+                                        <label for="modal-15" class="btn btn-outline">Details</label>
+                                        <label for="p15" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 16 -->
+                            <div class="product-card p16-card" data-category="Equipment" data-price="1660"
+                                data-stock="in-stock">
+                                <div class="product-img"><img src="assets/images/cat_medical_equipment.png"
+                                        alt="Knee Brace" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Orthopedic Knee Brace</h3>
+                                    <p class="product-price">₹1,660</p>
+                                    <div class="product-btns">
+                                        <label for="modal-16" class="btn btn-outline">Details</label>
+                                        <label for="p16" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 17 -->
+                            <div class="product-card p17-card" data-category="Syrups" data-price="498"
+                                data-stock="in-stock">
+                                <div class="product-img"><img src="assets/images/cat_syrups.png" alt="Multivitamin"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Multivitamin Syrup</h3>
+                                    <p class="product-price">₹498</p>
+                                    <div class="product-btns">
+                                        <label for="modal-17" class="btn btn-outline">Details</label>
+                                        <label for="p17" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 18 -->
+                            <div class="product-card p18-card" data-category="Personal Care" data-price="249"
+                                data-stock="in-stock">
+                                <span class="badge"><i class="fas fa-check-circle"></i> In Stock</span>
+                                <div class="product-img"><img src="assets/images/cat_personal_care.png" alt="Vaporub"
+                                        style="width: 100%; height: 100%; object-fit: cover;"></div>
+                                <div class="product-info">
+                                    <h3>Vaporub Relief Balm</h3>
+                                    <p class="product-price">₹249</p>
+                                    <div class="product-btns">
+                                        <label for="modal-18" class="btn btn-outline">Details</label>
+                                        <label for="p18" class="btn btn-primary cart-btn-sm"><i
+                                                class="fas fa-shopping-cart"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pagination (Managed by JS) -->
+                        <div id="pagination-container"
+                            style="margin-top: 50px; display: flex; justify-content: center; gap: 10px;">
+                            <!-- JS will inject dynamic pagination here -->
+                        </div>
+                    </div>
+            </div>
+            </main>
+    </section>
+
+
+
+    <!-- Product Modals (1-12) -->
+    <input type="checkbox" id="modal-1" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p1-modal">
+            <label for="modal-1" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_tablets.png" alt="Amoxicillin"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Amoxicillin 500mg</h3>
+                    <p class="modal-description">Amoxicillin is a penicillin antibiotic that fights bacteria. It is used
+                        to treat many different types of infection caused by bacteria, such as tonsillitis, bronchitis,
+                        pneumonia, and infections of the ear, nose, throat, skin, or urinary tract.</p>
+                    <p class="product-price">₹1,038</p>
+                    <label for="p1" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-2" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p2-modal">
+            <label for="modal-2" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_tablets.png" alt="Paracetamol"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Paracetamol 650mg</h3>
+                    <p class="modal-description">Paracetamol is a commonly used medicine that can help treat pain and
+                        reduce a high temperature (fever). It's typically used to relieve mild or moderate pain, such as
+                        headaches, toothache or sprains.</p>
+                    <p class="product-price">₹415</p>
+                    <label for="p2" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-3" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p3-modal">
+            <label for="modal-3" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_supplements.png" alt="Vitamin C"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Vitamin C 1000mg</h3>
+                    <p class="modal-description">Vitamin C is an essential nutrient that supports the immune system,
+                        helps with collagen production, and acts as a powerful antioxidant. Our 1000mg formula ensures
+                        you get your daily dose of vitality.</p>
+                    <p class="product-price">₹1,245</p>
+                    <label for="p3" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-4" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p4-modal">
+            <label for="modal-4" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_medical_equipment.png" alt="Thermometer"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Digital Thermometer</h3>
+                    <p class="modal-description">High-precision Digital Thermometer for accurate body temperature
+                        measurement. Features a quick-read display, fever alarm, and memory recall. Safe for oral,
+                        rectal, or underarm use for all ages.</p>
+                    <p class="product-price">₹2,075</p>
+                    <label for="p4" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-5" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p5-modal">
+            <label for="modal-5" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_personal_care.png" alt="Face Mask"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>N95 Face Mask</h3>
+                    <p class="modal-description">N95 respirator masks are designed to provide professional-grade
+                        protection against airborne particles. These masks filter out at least 95% of airborne
+                        particles, providing a secure and comfortable fit.</p>
+                    <p class="product-price">₹249</p>
+                    <label for="p5" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-6" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p6-modal">
+            <label for="modal-6" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_supplements.png" alt="Omega-3"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Omega-3 Fish Oil</h3>
+                    <p class="modal-description">Omega-3 fatty acids are essential fats that have numerous health
+                        benefits. They are known for supporting heart health, reducing inflammation, and promoting brain
+                        function. Each serving provides high-quality EPA and DHA.</p>
+                    <p class="product-price">₹1,660</p>
+                    <label for="p6" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-7" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p7-modal">
+            <label for="modal-7" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_personal_care.png" alt="Bandages"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Soft Cotton Bandages</h3>
+                    <p class="modal-description">Sterile Titanium Bandageses for minor cuts and scrapes. Features a
+                        breathable design and a non-stick pad for comfortable healing. Flexible material stays in place
+                        even when wet.</p>
+                    <p class="product-price">₹374</p>
+                    <label for="p7" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-8" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p8-modal">
+            <label for="modal-8" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_personal_care.png" alt="Sanitizer"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Aloe Vera Sanitizer</h3>
+                    <p class="modal-description">Advanced hand Sanitizer that kills 99.99% of germs. Enriched with Aloe
+                        Vera and Vitamin E to keep your hands moisturized and soft. Quick-drying and perfect for
+                        on-the-go hygiene.</p>
+                    <p class="product-price">₹498</p>
+                    <label for="p8" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-9" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p9-modal">
+            <label for="modal-9" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_syrups.png" alt="Syringes"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Insulin Syringes</h3>
+                    <p class="modal-description">Precision syringes for insulin delivery. Ultra-fine needle for maximum
+                        comfort and accurate dosage. Single-use and sterile for your safety.</p>
+                    <p class="product-price">₹830</p>
+                    <label for="p9" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-10" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p10-modal">
+            <label for="modal-10" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_supplements.png" alt="Herbal Pain Relief"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Herbal Pain Relief</h3>
+                    <p class="modal-description">Natural pain relief balm made from essential oils. Soothes muscle aches
+                        and joint pain effectively without harsh chemicals. Fast-acting and pleasant aroma.</p>
+                    <p class="product-price">₹1,826</p>
+                    <label for="p10" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-11" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p11-modal">
+            <label for="modal-11" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_personal_care.png" alt="Eye Drops"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Eye Drops (Moisturizing)</h3>
+                    <p class="modal-description">Moisturizing eye drops for relief from dry and irritated eyes. Safe for
+                        daily use and provides instant cooling and comfort. Ideal for long hours in front of screens.
+                    </p>
+                    <p class="product-price">₹706</p>
+                    <label for="p11" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-12" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p12-modal">
+            <label for="modal-12" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_medical_equipment.png" alt="Modern Stethoscope"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Modern Stethoscope</h3>
+                    <p class="modal-description">High-quality acoustic stethoscope for healthcare professionals.
+                        Provides clear sound transmission and a comfortable ergonomic design for all-day use.</p>
+                    <p class="product-price">₹3,735</p>
+                    <label for="p12" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modals (13-18) -->
+    <input type="checkbox" id="modal-13" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p13-modal">
+            <label for="modal-13" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_personal_care.png" alt="Moisturizer"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Cetaphil Moisturizer</h3>
+                    <p class="modal-description">Dermatologist-recommended moisturizer for sensitive skin. Provides
+                        long-lasting hydration without clogging pores. Fragrance-free and hypoallergenic.</p>
+                    <p class="product-price">₹830</p>
+                    <label for="p13" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-14" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p14-modal">
+            <label for="modal-14" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_supplements.png" alt="Ashwagandha"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Ashwagandha Capsules</h3>
+                    <p class="modal-description">Pure Ashwagandha extract for stress relief and cognitive support. Helps
+                        maintain energy levels and promotes overall well-being. 100% vegetarian capsules.</p>
+                    <p class="product-price">₹1,245</p>
+                    <label for="p14" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-15" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p15-modal">
+            <label for="modal-15" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_medical_equipment.png" alt="Glucose Monitor"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Blood Glucose Monitor</h3>
+                    <p class="modal-description">Easy-to-use digital blood glucose monitor. Provides accurate results in
+                        seconds with just a small blood sample. Stores up to 500 test results for tracking.</p>
+                    <p class="product-price">₹2,905</p>
+                    <label for="p15" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-16" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p16-modal">
+            <label for="modal-16" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_medical_equipment.png" alt="Knee Brace"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Orthopedic Knee Brace</h3>
+                    <p class="modal-description">Adjustable orthopedic knee brace for support and stabilization.
+                        Breathable
+                        neoprene material provides comfort during activities. Ideal for recovery and prevention of
+                        injuries.</p>
+                    <p class="product-price">₹1,660</p>
+                    <label for="p16" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-17" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p17-modal">
+            <label for="modal-17" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_syrups.png" alt="Multivitamin"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Multivitamin Syrup</h3>
+                    <p class="modal-description">Delicious multivitamin syrup for the whole family. Packed with
+                        essential
+                        vitamins and minerals to support daily nutrition and immunity. Orange-flavored.</p>
+                    <p class="product-price">₹498</p>
+                    <label for="p17" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-18" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content p18-modal">
+            <label for="modal-18" class="close-modal">&times;</label>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="assets/images/cat_personal_care.png" alt="Vaporub"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="modal-info">
+                    <h3>Vaporub Relief Balm</h3>
+                    <p class="modal-description">Fast-acting relief balm for cough and muscle aches. Contains menthol,
+                        camphor, and eucalyptus oil for soothing vapours. Helps you breathe easier and rest better.</p>
+                    <p class="product-price">₹249</p>
+                    <label for="p18" class="btn btn-primary" style="margin-top: 15px;">Add to Cart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-notify" class="modal-state">
+    <div class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px; padding: 30px;">
+            <label for="modal-notify" class="close-modal">&times;</label>
+            <div class="modal-body" style="display: block; grid-template-columns: 1fr;">
+                <h2 style="margin-bottom: 20px; font-size: 1.5rem; text-align: center;">Notify Me</h2>
+                <p style="text-align: center; margin-bottom: 25px; color: var(--text-muted);">Please provide your details and we will notify you when this item is back in stock.</p>
+                <form id="contact-form-notify" action="https://sheet2api.com/v1/YOUR_NEW_API_ENDPOINT" method="POST">
+                    <div style="margin-bottom: 15px;">
+                        <input type="text" name="full_name" placeholder="Full Name" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <input type="email" name="email_address" placeholder="Email Address" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <textarea name="message_content" placeholder="Additional details (optional)" rows="4" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 10px;">
+                        <span>Notify Me</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; margin-bottom: 20px;">
+                        <i class="fas fa-hand-holding-medical"></i>
+                        Pharma<span>Care</span>
+                    </a>
+                    <p style="opacity: 0.7; margin-top: 20px;">Your trusted health partner providing quality medicines
+                        and healthcare products at your doorstep.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="categories.html">Tablets</a></li>
+                        <li><a href="categories.html">Syrups</a></li>
+                        <li><a href="categories.html">Baby Care</a></li>
+                        <li><a href="categories.html">Personal Care</a></li>
+                        <li><a href="categories.html">Supplements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"
+                                style="margin-right: 10px; color: var(--primary-color);"></i> 123 Medical St, Health
+                            City</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary-color);"></i> +1 234
+                            567 890</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary-color);"></i>
+                            info@pharmacare.com</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px; color: var(--primary-color);"></i> Mon -
+                            Sat: 9:00 - 22:00</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary"
+                        style="margin-top: 15px; display: inline-block;">Contact Form</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PharmaCare Pharmacy. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const applyBtn = document.getElementById('apply-filters-btn');
+            const resetBtn = document.getElementById('reset-filters-btn');
+            const productCards = Array.from(document.querySelectorAll('.product-card'));
+            const paginationContainer = document.getElementById('pagination-container');
+
+            let filteredItems = [...productCards];
+            const itemsPerPage = 6;
+            let currentPage = 1;
+
+            function updateDisplay() {
+                // Hide all first
+                productCards.forEach(card => card.style.display = 'none');
+
+                const noProductsMsg = document.getElementById('no-products-message');
+                if (filteredItems.length === 0) {
+                    if (noProductsMsg) noProductsMsg.style.display = 'block';
+                } else {
+                    if (noProductsMsg) noProductsMsg.style.display = 'none';
+                }
+
+                const startIndex = (currentPage - 1) * itemsPerPage;
+                const endIndex = startIndex + itemsPerPage;
+                const pageItems = filteredItems.slice(startIndex, endIndex);
+
+                pageItems.forEach(card => {
+                    card.style.display = 'block';
+                });
+
+                renderPagination();
+
+                // Scroll to top of products list on page change
+                if (currentPage > 1 || filteredItems.length < productCards.length) {
+                    document.querySelector('.products-container').scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+
+            function renderPagination() {
+                const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
+                paginationContainer.innerHTML = '';
+
+                if (totalPages <= 1) return;
+
+                // Previous Button
+                const prevBtn = document.createElement('button');
+                prevBtn.className = `btn btn-outline pagination-trigger ${currentPage === 1 ? 'disabled' : ''}`;
+                prevBtn.innerHTML = 'Previous';
+                prevBtn.disabled = currentPage === 1;
+                prevBtn.onclick = () => { currentPage--; updateDisplay(); };
+                paginationContainer.appendChild(prevBtn);
+
+                // Page Numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    const pageBtn = document.createElement('button');
+                    pageBtn.className = `btn btn-outline pagination-trigger ${currentPage === i ? 'active' : ''}`;
+                    pageBtn.style.padding = '10px 15px';
+                    pageBtn.innerText = i;
+                    pageBtn.onclick = () => { currentPage = i; updateDisplay(); };
+                    paginationContainer.appendChild(pageBtn);
+                }
+
+                // Next Button
+                const nextBtn = document.createElement('button');
+                nextBtn.className = `btn btn-outline pagination-trigger ${currentPage === totalPages ? 'disabled' : ''}`;
+                nextBtn.innerHTML = 'Next';
+                nextBtn.disabled = currentPage === totalPages;
+                nextBtn.onclick = () => { currentPage++; updateDisplay(); };
+                paginationContainer.appendChild(nextBtn);
+            }
+
+            function applyFilters() {
+                const selectedCategories = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
+                const selectedPrice = document.querySelector('input[name="price"]:checked').value;
+                const selectedAvailability = Array.from(document.querySelectorAll('input[name="availability"]:checked')).map(cb => cb.value);
+
+                console.log('Filters Applied:', { selectedCategories, selectedPrice, selectedAvailability });
+
+                filteredItems = productCards.filter(card => {
+                    const category = card.getAttribute('data-category');
+                    const price = parseInt(card.getAttribute('data-price'));
+                    const stock = card.getAttribute('data-stock');
+
+                    let categoryMatch = selectedCategories.includes('all') || selectedCategories.includes(category);
+
+                    let priceMatch = false;
+                    if (selectedPrice === 'all') priceMatch = true;
+                    else if (selectedPrice === 'under-1000' && price < 1000) priceMatch = true;
+                    else if (selectedPrice === '1000-5000' && price >= 1000 && price <= 5000) priceMatch = true;
+                    else if (selectedPrice === 'above-5000' && price > 5000) priceMatch = true;
+
+                    let availabilityMatch = selectedAvailability.includes(stock);
+
+                    return categoryMatch && priceMatch && availabilityMatch;
+                });
+
+                currentPage = 1;
+                updateDisplay();
+            }
+
+            function resetFilters() {
+                // Reset Checkboxes
+                document.querySelectorAll('input[name="category"]').forEach(cb => cb.checked = cb.value === 'all');
+                document.querySelectorAll('input[name="price"]').forEach(rb => rb.checked = rb.value === 'all');
+                document.querySelectorAll('input[name="availability"]').forEach(cb => cb.checked = cb.value === 'in-stock');
+
+                filteredItems = [...productCards];
+                currentPage = 1;
+                updateDisplay();
+            }
+
+            applyBtn.addEventListener('click', applyFilters);
+            resetBtn.addEventListener('click', resetFilters);
+
+            // --- Cart Management ---
+            const cartTotalEl = document.querySelector('.cart-total span:last-child');
+            const cartCheckboxes = document.querySelectorAll('.cart-checkbox');
+            const qtyButtons = document.querySelectorAll('.qty-btn');
+
+            function updateCartTotal() {
+                let total = 0;
+                let hasItems = false;
+
+                cartCheckboxes.forEach(cb => {
+                    if (cb.checked) {
+                        hasItems = true;
+                        const productId = cb.id; // e.g., 'p1'
+                        const cartItem = document.querySelector(`.item-${productId}`);
+                        if (cartItem) {
+                            const price = parseInt(cartItem.getAttribute('data-price'));
+                            const quantity = parseInt(document.getElementById(`qty-${productId}`).innerText);
+                            total += price * quantity;
+                        }
+                    }
+                });
+
+                cartTotalEl.innerText = hasItems ? `₹${total.toLocaleString()}` : '₹0';
+            }
+
+            // Handle Quantity Buttons
+            qtyButtons.forEach(btn => {
+                btn.onclick = (e) => {
+                    e.preventDefault();
+                    const id = btn.getAttribute('data-id'); // e.g., 'p1'
+                    const qtyEl = document.getElementById(`qty-${id}`);
+                    let currentQty = parseInt(qtyEl.innerText);
+
+                    if (btn.classList.contains('plus')) {
+                        currentQty++;
+                    } else if (btn.classList.contains('minus') && currentQty > 1) {
+                        currentQty--;
+                    }
+
+                    qtyEl.innerText = currentQty;
+                    updateCartTotal();
+                };
+            });
+
+
+
+            // Handle Cart Toggles
+            cartCheckboxes.forEach(cb => {
+                cb.addEventListener('change', updateCartTotal);
+            });
+
+            // Handle Notify Me Form Submission
+            const notifyForm = document.getElementById('contact-form-notify');
+            if (notifyForm) {
+                notifyForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const modalBody = notifyForm.closest('.modal-body');
+                    modalBody.innerHTML = '<div style="text-align: center; padding: 30px;"><i class="fas fa-check-circle" style="font-size: 3rem; color: #28a745; margin-bottom: 20px;"></i><h2 style="margin-bottom: 15px;">Success!</h2><p style="font-size: 1.1rem; color: var(--text-muted);">be ready we will notify soon</p></div>';
+                });
+            }
+
+            // Initialload
+            updateDisplay();
+            updateCartTotal();
+        });
+    </script>
+</body>
+</html>
